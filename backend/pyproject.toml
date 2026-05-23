@@ -1,0 +1,35 @@
+[project]
+name = "agentiq-backend"
+version = "1"
+description = "Backend service of agent IQ"
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+requires-python = ">=3.10,<4.0.0"
+dependencies = [
+    "fastapi (>=0.136.1,<0.137.0)",
+    "uvicorn (>=0.46.0,<0.47.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "pydantic-settings (>=2.14.0,<3.0.0)",
+    "sqlalchemy (>=2.0.49,<3.0.0)",
+    "alembic (>=1.18.4,<2.0.0)",
+    "psycopg[binary] (>=3.3.4,<4.0.0)",
+    "psycopg2-binary (>=2.9.12,<3.0.0)",
+    "python-jose[cryptography] (>=3.5.0,<4.0.0)",
+    "pydantic (>=2.13.3,<3.0.0)",
+    "email-validator (>=2.3.0,<3.0.0)",
+    "passlib[bcrypt] (>=1.7.4)",
+    "bcrypt (<5.0.0)",
+    "langchain-groq (>=1.1.2,<2.0.0)",
+    "langchain (>=1.2.17,<2.0.0)",
+    "langgraph (>=1.1.10,<2.0.0)",
+    "sentence-transformers (>=5.4.1,<6.0.0)",
+    "duckduckgo-search (>=8.1.1,<9.0.0)",
+    "pinecone (>=9.0.0,<10.0.0)",
+    "ddgs (>=9.14.4,<10.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
