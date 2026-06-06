@@ -2,6 +2,8 @@ from app.models.research import ResearchHistory
 from app.core.db import SessionLocal
 from app.core.logger import log_sql
 import json
+from datetime import datetime, timezone
+from app.services.pinecone_service import store_documents
 
 def save_research(
     user_id: int,
@@ -33,6 +35,17 @@ def save_research(
         db.add(research)
         db.commit()
         db.refresh(research)
+
+        store_documents(
+            f"{user_id}_{datetime.now(timezone.utc)}",
+            content="\n".join(research_notes),
+            metadata={
+                'sources': json.dumps(sources),
+                'quality_score': quality_score,
+                'user_id': user_id,
+            }
+        )
+
         log_sql(f"Research saved successfully | ID: {research.id}")
         return research
     except Exception as e:

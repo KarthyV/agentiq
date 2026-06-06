@@ -26,3 +26,5 @@ dist/
 # Database
 *.db
 *.sqlite
+
+.history
